@@ -465,7 +465,7 @@ regionFinalize <- function(finalList1){
     data2 <- output |>
         dplyr::arrange(CLUSTER,CHR,POS) |>
         dplyr::group_by(CLUSTER,CHR,medianBF) |>
-        dplyr::summarise(nSNPs_in_Region = dplyr::n(), dplyr::across()) |>
+        dplyr::mutate(nSNPs_in_Region = dplyr::n()) |>
         dplyr::arrange(CLUSTER,CHR,POS) |>
         dplyr::group_by(CLUSTER,CHR,POS,
                         segmentNumber = with(rle(state),
