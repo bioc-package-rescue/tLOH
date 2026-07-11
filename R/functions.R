@@ -81,7 +81,7 @@ tLOHDataImport <- function(vcf){
 }
 
 
-tLOHCalc <- function(forCalcDF,alpha1,beta1,alpha2,beta2,countThreshold){
+tLOHCalc <- function(forCalcDF,alpha1 = 1.25,beta1 = 1.25,alpha2 = 500,beta2 = 500,countThreshold = 4){
     try({
         marginalM1_LOH <- apply(forCalcDF[,c("REF","TOTAL")],
                                 MARGIN = 1,
