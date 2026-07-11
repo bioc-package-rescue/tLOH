@@ -311,7 +311,7 @@ runHMM_1 <- function(dataframeList, initProbs, trProbs){
                                                  nstates = 2),
                  error=function(cond) {
                      message(cond)
-                     return(NA)
+                     return(NULL)
                  })
     }
     return(output)
@@ -326,7 +326,7 @@ runHMM_2 <- function(dataframeList){
                                               type = 'viterbi'),
                  error=function(cond) {
                      message(cond)
-                     return(output[[i]] <- 'NA')
+                     return(NULL)
                  })
     }
     return(output)
@@ -340,7 +340,7 @@ runHMM_3 <- function(dataframeList){
                                type = 'viterbi'),
                  error=function(cond) {
                      message(cond)
-                     return(NA)
+                     return(NULL)
                  })
     }
     return(output)
@@ -396,7 +396,7 @@ documentErrorRegions <- function(a,b){
             emptyList[[i]] <- data.frame(NULL)
         } else if(nrow(est.states[[i]]) == 0){
             emptyList[[i]] <- data.frame(NULL)
-        } else if(nrow(est.states[[i]] > 1)){
+        } else if(nrow(est.states[[i]]) > 1){
             emptyList[[i]] <- cbind(intermediate[[i]],est.states[[i]])
         }
     }
