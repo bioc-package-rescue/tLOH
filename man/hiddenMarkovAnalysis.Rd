@@ -30,12 +30,9 @@ Michelle Webb
 }
 
 \examples{
-\donttest{
 data('humanGBMsampleAC')
 data('initialStartProbabilities')
 df <- tLOHCalcUpdate(humanGBMsampleAC,1.25,1.25,500,500,4)
 trProbs <- cbind(c(0.8999,0.1001),c(0.1001,0.8999))
 output <- hiddenMarkovAnalysis(df,initialStartProbabilities,trProbs)
 }
-}
-
