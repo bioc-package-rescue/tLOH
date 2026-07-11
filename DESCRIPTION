@@ -1,5 +1,5 @@
 Package: tLOH
-Version: 1.5.7
+Version: 1.5.8
 Type: Package
 Date: 2021-05-5
 Title: Assessment of evidence for LOH in spatial transcriptomics pre-processed 
@@ -45,4 +45,3 @@ BugReports: https://github.com/USCDTG/tLOH/issues
 biocViews: CopyNumberVariation, Transcription, SNP, GeneExpression, 
     Transcriptomics
 RoxygenNote: 7.2.1
-Remotes: cran/depmixS4
