@@ -81,7 +81,7 @@ tLOHDataImport <- function(vcf){
 }
 
 
-tLOHCalc <- function(forCalcDF,alpha1,beta1,alpha2,beta2,countThreshold){
+tLOHCalc <- function(forCalcDF,alpha1 = 1.25,beta1 = 1.25,alpha2 = 500,beta2 = 500,countThreshold = 4){
     try({
         marginalM1_LOH <- apply(forCalcDF[,c("REF","TOTAL")],
                                 MARGIN = 1,
@@ -311,7 +311,7 @@ runHMM_1 <- function(dataframeList, initProbs, trProbs){
                                                  nstates = 2),
                  error=function(cond) {
                      message(cond)
-                     return(NA)
+                     return(NULL)
                  })
     }
     return(output)
@@ -326,7 +326,7 @@ runHMM_2 <- function(dataframeList){
                                               type = 'viterbi'),
                  error=function(cond) {
                      message(cond)
-                     return(output[[i]] <- 'NA')
+                     return(NULL)
                  })
     }
     return(output)
@@ -340,7 +340,7 @@ runHMM_3 <- function(dataframeList){
                                type = 'viterbi'),
                  error=function(cond) {
                      message(cond)
-                     return(NA)
+                     return(NULL)
                  })
     }
     return(output)
@@ -396,7 +396,7 @@ documentErrorRegions <- function(a,b){
             emptyList[[i]] <- data.frame(NULL)
         } else if(nrow(est.states[[i]]) == 0){
             emptyList[[i]] <- data.frame(NULL)
-        } else if(nrow(est.states[[i]] > 1)){
+        } else if(nrow(est.states[[i]]) > 1){
             emptyList[[i]] <- cbind(intermediate[[i]],est.states[[i]])
         }
     }
@@ -465,7 +465,7 @@ regionFinalize <- function(finalList1){
     data2 <- output |>
         dplyr::arrange(CLUSTER,CHR,POS) |>
         dplyr::group_by(CLUSTER,CHR,medianBF) |>
-        dplyr::summarise(nSNPs_in_Region = dplyr::n(), dplyr::across()) |>
+        dplyr::mutate(nSNPs_in_Region = dplyr::n()) |>
         dplyr::arrange(CLUSTER,CHR,POS) |>
         dplyr::group_by(CLUSTER,CHR,POS,
                         segmentNumber = with(rle(state),
